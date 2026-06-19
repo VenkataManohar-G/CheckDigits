@@ -1,0 +1,104 @@
+<mvc:View controllerName="checkdigits.controller.checkdigits"
+    xmlns:mvc="sap.ui.core.mvc"
+     xmlns="sap.m" xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout">
+   <Page id="page" showHeader="false">
+        <content>
+            <VBox id="id_vbox" class="sapUiSmallMargin">
+                <f:SimpleForm id="id_simpleform" editable="true" layout="ColumnLayout" title="{i18n>titleform}" labelSpanXL="3"
+                            labelSpanL="3"
+                            labelSpanM="3"
+                            labelSpanS="12"
+                            adjustLabelSpan="false"
+                            emptySpanXL="4"
+                            emptySpanL="4"
+                            emptySpanM="4"
+                            emptySpanS="0"
+                            columnsXL="1"
+                            columnsL="1"
+                            columnsM="1" >
+                    <f:toolbar>
+				        <Toolbar id="TB1">
+					        <Title id="Title1" text=""/>
+					        <ToolbarSpacer id="id_toolspacer" />
+                            <Button id="id_reset" icon="sap-icon://reset" press="onreset" type="Reject" tooltip="Clear"/>
+					        <Button id="id_execute" icon="sap-icon://print" press="onExecute" type="Emphasized" tooltip="Print"/>
+				        </Toolbar>
+			        </f:toolbar>
+                    <f:content>
+                        <core:Title id="id_stitle" text="{i18n>id_title}"></core:Title>
+                            <Label id="id_mat_label" text="{i18n>text}" design="Bold" width="100%" labelFor="id_mat" required="true" textAlign="Begin" textDirection="LTR" />
+                            <Input id="id_mat" maxLength="16" />
+                            <Label id="id_printer_label" text="{i18n>printer}" design="Bold" width="100%" labelFor="id_printer" required="true" textAlign="Begin" textDirection="LTR" />
+                            <Input id="id_printer" showSuggestion="true" suggestionRows="{/Printers}" showValueHelp="true" change="onPrinterChanges"  valueHelpRequest=".onPrinterVH">
+                            <suggestionColumns>
+                                <Column id="id_col_printer">
+                                    <Label id="id_label_print" text="Printer Name" />
+                                </Column>
+                                <Column id="id_col_printertext"
+                                    hAlign="Center">
+                                    <Label id="id_label_printertxt" text="Printer Description" />
+                                </Column>
+                            </suggestionColumns>
+                            <suggestionRows>
+                                <ColumnListItem id="id_collist_print">
+                                    <Label id="id_txt_print" text="{Printer}" />
+                                    <Label id="id_txt_printtext" text="{PrinterDesc}" />
+                                </ColumnListItem>
+                            </suggestionRows>   
+                            </Input>
+                            <Label id="id_quantity" text="{i18n>id_quantity}" design="Bold" width="100%" labelFor="id_id_quantity_val" required="true" textAlign="Begin"  textDirection="LTR" />
+                            <Input id="id_id_quantity_val" type="Number" change="onQuantityChange" />
+                    </f:content>
+                </f:SimpleForm>
+            </VBox>
+            <VBox class="sapUiSmallMargin" id="tableContainer1">
+                <Table id="tableId1" width="auto" noDataText="No Logs found" enableBusyIndicator="true" 
+                    items="{
+                            path: 'Entries>/'  
+                        }">
+                        <headerToolbar>
+			<OverflowToolbar id="id_overflow">
+				<content>
+					<Title id="id_text" text="Logs" level="H2"/>
+					<ToolbarSpacer id="id_toolbar" />
+				</content>
+			</OverflowToolbar>
+		</headerToolbar>
+                        <columns >
+                                <Column id="id_column0" mergeDuplicates="true" visible="false">
+                                    <Text id="id_idno" />
+								</Column>
+								<Column id="id_column1" mergeDuplicates="true">
+                                    <Text id="id_partno" text="Text"/>
+								</Column>
+                                <Column id="id_column2">
+                                    <Text id="id_partdesc" text="Printer name"/>
+								</Column>
+                                <Column id="id_column3">
+                                    <Text id="id_uom" text="No. of Copies"/>
+								</Column>
+                                <Column id="id_column4" >
+									<Text id="id_vendor" text="Message" />
+								</Column>
+                                <Column id="id_column5" width="5%" hAlign="Left">
+                                    <Text id="id_button"/>
+								</Column>
+						</columns>
+                        <items>
+							<ColumnListItem id="id_uploadcolumnlist1" vAlign="Middle" >
+								<cells>
+                                <Text id="id_id" text="{Entries>Id}" />
+                                <Text id="id_order" text="{Entries>text}" />
+                                <Text id="id_part" text="{Entries>printer}" />
+                                <Text id="id_baseuom" text="{Entries>quantity}" />
+                                <ObjectStatus id="id_message" text="{Entries>message}" state="{path: 'Entries>status',formatter: '.formatStatus'}" />
+                                <Button textDirection="LTR" press="onReprocess" iconDensityAware="true" id="id_button_cell" icon="sap-icon://restart"  type="Emphasized" tooltip="Reprocess" enabled="{= ${Entries>status} !== 'S' ? true : false}"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>      
+                </Table>   
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
