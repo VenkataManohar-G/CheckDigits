@@ -1,5 +1,3 @@
-# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
-
 specVersion: "3.1"
 metadata:
   name: checkdigits
@@ -16,11 +14,12 @@ builder:
         target:
           destination: 0M63NPK_SAML_ASSERTION
           url: https://my415991.s4hana.cloud.sap
-          authenticationType: reentranceTicket # SAML support for vscode
+          authenticationType: reentranceTicket
         app:
           name: ZUI_CHECKDIGIT
           description: 2x4 Code39 Label
           package: ZDEV_ABAP
-          transport: KRMK900625
+          transport: KRMK901192
         exclude:
           - /test/
+          - /localService/

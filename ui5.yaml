@@ -31,3 +31,8 @@ server:
       configuration:
         component: checkdigits
         ui5Theme: sap_horizon
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**

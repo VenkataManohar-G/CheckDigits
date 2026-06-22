@@ -169,6 +169,8 @@ sap.ui.define([
         },
         onExecute: async function () {
             var oTextField = this.getView().byId('id_mat');
+            var oTextField1 = this.getView().byId('id_mat1');
+            var oTextField2 = this.getView().byId('id_mat2');
             var oPrinter = this.getView().byId('id_printer');
             var oQuantity = this.getView().byId('id_id_quantity_val');
             oMessageLog = [];
@@ -239,15 +241,35 @@ sap.ui.define([
                     Variables.FilePath = aLabelName[0].label_name;
                     Variables.Quantity = oQuantity.getValue();
                     var loftwaretext;
+                    var loftwaretext1;
+                    var loftwaretext2;
                     try {
                         let loftwaretextfield = oFieldData.filter(function (item) {
-                            return item.sapfield === 'checkText';
+                            return item.sapfield === 'userText';
                         });
                         loftwaretext = loftwaretextfield[0].loftwarefield;
                     } catch (error) {
                         loftwaretext = '';
                     }
+                    try {
+                        let loftwaretextfield = oFieldData.filter(function (item) {
+                            return item.sapfield === 'userText2';
+                        });
+                        loftwaretext1 = loftwaretextfield[0].loftwarefield;
+                    } catch (error) {
+                        loftwaretext1 = '';
+                    }
+                    try {
+                        let loftwaretextfield = oFieldData.filter(function (item) {
+                            return item.sapfield === 'userText3';
+                        });
+                        loftwaretext2 = loftwaretextfield[0].loftwarefield;
+                    } catch (error) {
+                        loftwaretext2 = '';
+                    }
                     if (loftwaretext) { Variables[loftwaretext] = oTextField.getValue(); }
+                    if (loftwaretext1 && oTextField1.getValue()) { Variables[loftwaretext1] = oTextField1.getValue(); }
+                    if (loftwaretext2 && oTextField2.getValue()) { Variables[loftwaretext2] = oTextField2.getValue(); }
                     oLoftware.Variables.push(Variables);
                     if (oLoftware.Variables.length > 0) {
                         var oLoftwareJson = JSON.stringify(oLoftware);
@@ -259,6 +281,8 @@ sap.ui.define([
                                 i = i + 1;
                                 addDefaultEntry.Id = i;
                                 addDefaultEntry.text = oTextField.getValue();
+                                addDefaultEntry.text1 = oTextField1.getValue();
+                                addDefaultEntry.text2 = oTextField2.getValue();
                                 addDefaultEntry.printer = oPrinter.getValue();
                                 addDefaultEntry.quantity = oQuantity.getValue();
                                 addDefaultEntry.message = oMessageLog[0].Message;
@@ -275,6 +299,8 @@ sap.ui.define([
                             i = i + 1;
                             addDefaultEntry.Id = i;
                             addDefaultEntry.text = oTextField.getValue();
+                            addDefaultEntry.text1 = oTextField1.getValue();
+                            addDefaultEntry.text2 = oTextField2.getValue();
                             addDefaultEntry.printer = oPrinter.getValue();
                             addDefaultEntry.quantity = oQuantity.getValue();
                             addDefaultEntry.message = oMessageLog[0].Message;
@@ -356,9 +382,11 @@ sap.ui.define([
             var getCells = getTable.getCells();
             var oId = getCells[0].getText();
             var oText = getCells[1].getText();
-            var oPrinter = getCells[2].getText();
-            var oQuantity = getCells[3].getText();
-            var omessage = getCells[4].getText();
+            var oText1 = getCells[2].getText();
+            var oText2 = getCells[3].getText();  
+            var oPrinter = getCells[4].getText();
+            var oQuantity = getCells[5].getText();
+            var omessage = getCells[6].getText();
             var oFieldDataModel = this.getOwnerComponent().getModel('fieldMappingModel');
             var oFieldData = oFieldDataModel.getData().items;
             if (sToken && sUrl) {
@@ -376,15 +404,35 @@ sap.ui.define([
                 Variables.FilePath = aLabelName[0].label_name;
                 Variables.Quantity = oQuantity;
                 var loftwaretext;
+                var loftwaretext1;
+                var loftwaretext2;
                 try {
                     let loftwaretextfield = oFieldData.filter(function (item) {
-                        return item.sapfield === 'checkText';
+                        return item.sapfield === 'userText';
                     });
                     loftwaretext = loftwaretextfield[0].loftwarefield;
                 } catch (error) {
                     loftwaretext = '';
                 }
+                try {
+                    let loftwaretextfield = oFieldData.filter(function (item) {
+                        return item.sapfield === 'userText2';
+                    });
+                    loftwaretext1 = loftwaretextfield[0].loftwarefield;
+                } catch (error) {
+                    loftwaretext1 = '';
+                }
+                try {
+                    let loftwaretextfield = oFieldData.filter(function (item) {
+                        return item.sapfield === 'userText3';
+                    });
+                    loftwaretext2 = loftwaretextfield[0].loftwarefield;
+                } catch (error) {
+                    loftwaretext2 = '';
+                }
                 if (loftwaretext) { Variables[loftwaretext] = oText; }
+                if (loftwaretext1 && oText1) { Variables[loftwaretext1] = oText1; }
+                if (loftwaretext2 && oText2) { Variables[loftwaretext2] = oText2; }
                 oLoftware.Variables.push(Variables);
                 if (oLoftware.Variables.length > 0) {
                     var oLoftwareJson = JSON.stringify(oLoftware);

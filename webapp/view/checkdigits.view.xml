@@ -29,6 +29,10 @@
                         <core:Title id="id_stitle" text="{i18n>id_title}"></core:Title>
                             <Label id="id_mat_label" text="{i18n>text}" design="Bold" width="100%" labelFor="id_mat" required="true" textAlign="Begin" textDirection="LTR" />
                             <Input id="id_mat" maxLength="16" />
+                            <Label id="id_mat_label1" text="{i18n>text1}" design="Bold" width="100%" labelFor="id_mat1" textAlign="Begin" textDirection="LTR" />
+                            <Input id="id_mat1" maxLength="16" />
+                            <Label id="id_mat_label2" text="{i18n>text2}" design="Bold" width="100%" labelFor="id_mat2" textAlign="Begin" textDirection="LTR" />
+                            <Input id="id_mat2" maxLength="16" />
                             <Label id="id_printer_label" text="{i18n>printer}" design="Bold" width="100%" labelFor="id_printer" required="true" textAlign="Begin" textDirection="LTR" />
                             <Input id="id_printer" showSuggestion="true" suggestionRows="{/Printers}" showValueHelp="true" change="onPrinterChanges"  valueHelpRequest=".onPrinterVH">
                             <suggestionColumns>
@@ -70,7 +74,13 @@
                                     <Text id="id_idno" />
 								</Column>
 								<Column id="id_column1" mergeDuplicates="true">
-                                    <Text id="id_partno" text="Text"/>
+                                    <Text id="id_partno" text="Text field"/>
+								</Column>
+                                <Column id="id_column6" mergeDuplicates="true">
+                                    <Text id="id_partno1" text="Text field 1"/>
+								</Column>
+                                <Column id="id_column7" mergeDuplicates="true">
+                                    <Text id="id_partno2" text="Text field 2"/>
 								</Column>
                                 <Column id="id_column2">
                                     <Text id="id_partdesc" text="Printer name"/>
@@ -90,6 +100,8 @@
 								<cells>
                                 <Text id="id_id" text="{Entries>Id}" />
                                 <Text id="id_order" text="{Entries>text}" />
+                                <Text id="id_order1" text="{Entries>text1}" />
+                                <Text id="id_order2" text="{Entries>text2}" />
                                 <Text id="id_part" text="{Entries>printer}" />
                                 <Text id="id_baseuom" text="{Entries>quantity}" />
                                 <ObjectStatus id="id_message" text="{Entries>message}" state="{path: 'Entries>status',formatter: '.formatStatus'}" />
